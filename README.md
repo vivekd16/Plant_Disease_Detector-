@@ -17,7 +17,21 @@ jupyter lab
 
 Select the **Python (Plant Disease GPU)** kernel in Jupyter. Check that WSL can see the GPU by running `nvidia-smi`. The notebook setup cell also prints the TensorFlow version and its detected GPUs. If you edit that cell, keep the cuSOLVER preload before `import tensorflow as tf`; restart the kernel before rerunning it.
 
-`requirements.txt` installs TensorFlow 2.22 with its CUDA dependencies and the notebook packages. Native Windows Python is not the GPU environment for this setup; run Jupyter from WSL.
+`requirements.txt` installs TensorFlow 2.22 with its CUDA dependencies, the notebook packages, and the Streamlit app dependencies. Use this single requirements file for the project. Native Windows Python is not the GPU environment for this setup; run Jupyter from WSL.
+
+## Plant disease detector app
+
+Start the Streamlit app from the repository root after activating the environment:
+
+```bash
+streamlit run app.py
+```
+
+In the **Diagnose Leaf** tab, upload one or more JPG, PNG, BMP, or WEBP images, or capture a single image with the camera. The app analyzes each image separately using the selected model or the ensemble of available models. Each result includes the predicted plant and condition, confidence, top predictions, a plain-language description, and suggested next steps. The guidance covers all 46 classes supported by the trained models, including healthy classes.
+
+The diagnosis is an image-based prediction, not a confirmed plant health diagnosis. Similar symptoms can have different causes; confirm the condition with a local agricultural extension service or plant clinic before taking treatment action. The **Model Benchmarks & Artifacts** tab shows available model metrics and saved evaluation files.
+
+The app discovers model folders containing both `model.keras` and `class_names.json`, including the trained models under `runs/` and `model_comparison/results/`. Keep each model's class names file alongside its model so prediction indices map to the correct labels.
 
 ## Dataset
 
