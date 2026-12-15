@@ -17,7 +17,7 @@ jupyter lab
 
 Select the **Python (Plant Disease GPU)** kernel in Jupyter. Check that WSL can see the GPU by running `nvidia-smi`. The notebook setup cell also prints the TensorFlow version and its detected GPUs. If you edit that cell, keep the cuSOLVER preload before `import tensorflow as tf`; restart the kernel before rerunning it.
 
-`requirements.txt` installs TensorFlow 2.21 with its CUDA dependencies and the notebook packages. Native Windows Python is not the GPU environment for this setup; run Jupyter from WSL.
+`requirements.txt` installs TensorFlow 2.22 with its CUDA dependencies and the notebook packages. Native Windows Python is not the GPU environment for this setup; run Jupyter from WSL.
 
 ## Dataset
 
