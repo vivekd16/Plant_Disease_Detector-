@@ -2,6 +2,8 @@
 
 TensorFlow image classifiers for plant leaf diseases, with a local NVIDIA GPU workflow and notebooks for comparing MobileNetV2, MobileNetV3Large, and EfficientNetB0.
 
+Try the deployed app: [Plant Disease Detector](https://plantdiseasedetectorr.streamlit.app/).
+
 ## Environment setup (Linux or WSL2)
 
 Use a Linux or WSL2 terminal with NVIDIA GPU access. From the repository root:
